@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flappy Rush — a tiny one-button arcade game</title>
+<meta name="description" content="Flappy Rush: a one-button Flappy-style arcade game in the browser. Flap through the bamboo gaps, chase medals, beat your best. Built with TypeScript and Canvas 2D by Remike Dev.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="title-card">
+    <p class="kicker">REMIKE DEV · BROWSER MINIGAME</p>
+    <h1>Flappy <span class="hl">Rush</span></h1>
+    <p class="tagline">One button. Zero mercy. How far can you fly?</p>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="game-card" aria-label="Flappy Rush game">
+    <div class="hud">
+      <div class="chip chip-yellow"><span class="chip-label">SCORE</span><span class="chip-value" id="scoreVal">0</span></div>
+      <div class="chip chip-blue"><span class="chip-label">BEST</span><span class="chip-value" id="bestVal">0</span></div>
+      <div class="chip chip-green"><span class="chip-label">SPEED</span><span class="chip-value"><span id="speedVal">195</span></span></div>
+      <button class="btn btn-small" id="restartBtn" type="button">Restart</button>
+    </div>
+
+    <div class="stage" id="stage">
+      <canvas id="game" width="880" height="540"></canvas>
+
+      <div class="overlay" id="overlay">
+        <div class="overlay-box">
+          <h2 id="overlayTitle">FLAPPY RUSH</h2>
+          <p id="overlayText"></p>
+          <button class="btn btn-big" id="overlayBtn" type="button">Start flying</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="message" id="message" role="status"></p>
+    <p class="hint">Mouse / touch: click or tap anywhere to flap. Keyboard: <kbd>Space</kbd> does the same. Every bamboo post you clear is +1.</p>
+  </section>
+
+  <aside class="side">
+    <div class="panel panel-howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Flap</strong> — click, tap, or press Space. Each press is one wing beat.</li>
+        <li><strong>Thread the gap</strong> — fly through the opening between the bamboo posts.</li>
+        <li><strong>Mind the pace</strong> — every post cleared makes the world a little faster and the gap a little tighter.</li>
+        <li><strong>Chase medals</strong> — Bronze at 10, Silver at 20, Gold at 35, Platinum at 50.</li>
+        <li><strong>Crash = over</strong> — but restarting is instant, so run it back.</li>
+      </ol>
+      <p class="medal-title">MEDALS:</p>
+      <ul class="medal-table">
+        <li><span>Bronze</span><b>10 pts</b></li>
+        <li><span>Silver</span><b>20 pts</b></li>
+        <li><span>Gold</span><b>35 pts</b></li>
+        <li><span>Platinum</span><b>50 pts</b></li>
+      </ul>
+    </div>
+
+    <div class="panel panel-log">
+      <h2>Recent flights</h2>
+      <ul class="flight-log" id="flightLog">
+        <li class="empty">No flights yet — the sky is waiting.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<footer class="site-foot">
+  <p>Built by <strong>Remike Dev</strong> · TypeScript + Canvas 2D · No assets, everything is drawn in code.</p>
+</footer>
+
+<script src="game.js"></script>
+</body>
+</html>
